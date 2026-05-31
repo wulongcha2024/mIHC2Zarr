@@ -1,0 +1,26 @@
+sample: sample_001
+
+channels:
+  - DAPI
+  - CY3
+  - 430
+  - Cy5
+  # 如果是 5 通道，继续在这里追加第 5 个名字，例如：
+  # - FITC
+
+mask_channel: DAPI
+roi_mode: tissue_bbox
+threshold: 100
+
+pyramid:
+  n_levels: 5
+  scale_factor: 2
+
+zarr:
+  chunk_size: [1, 1024, 1024]
+
+segmentation:
+  tile_size: 2048
+  overlap: 128
+  batch_size: 32
+  min_foreground_fraction: 0.01

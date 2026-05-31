@@ -1,0 +1,45 @@
+[workspace]
+name = "wsi-zarr-pipeline"
+
+channels = [
+  "https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge",
+  "conda-forge"
+]
+
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.11.*"
+numpy = ">=1.26"
+tifffile = ">=2025"
+zarr = ">=3.1"
+numcodecs = ">=0.14"
+dask = ">=2025"
+imagecodecs = "*"
+napari = ">=0.7"
+jupyterlab = ">=4.5.6,<5"
+ipykernel = ">=6.31.0,<7"
+pyqt6 = ">=6.8.1,<7"
+pyyaml = ">=6.0"
+pandas = ">=2.2"
+polars = ">=1.39.3,<2"
+anndata = ">=0.12.10,<0.13"
+spatialdata = ">=0.7.2,<0.8"
+statsmodels = ">=0.14.6,<0.15"
+squidpy = ">=1.8.1,<2"
+
+[tasks]
+lab = "jupyter lab"
+
+check-python = "python -c \"import sys; print(sys.executable)\""
+
+register-kernel = "python -m ipykernel install --user --name wsi-zarr-pipeline --display-name 'Python (wsi-zarr-pipeline)'"
+
+init-project = "python scripts/init_project.py"
+
+build-zarr = "python scripts/build_zarr.py"
+build-multiscale = "python scripts/build_multiscale.py"
+# build-multiscale = "python scripts/build_multiscale.py"
+build-table = "python scripts/build_table.py"
+build-spatialdata = "python scripts/build_spatialdata.py"
+run-all = "python scripts/run_all.py"

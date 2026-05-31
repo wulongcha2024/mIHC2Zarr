@@ -1,0 +1,10 @@
+.pixi/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+data/
+*.zarr/
+
+.DS_Store
+Thumbs.db
